@@ -1,0 +1,159 @@
+{
+  "sistema": "Triaje_Clinico_Hibrido_v1",
+  "reglas": [
+    {
+      "id": "R01",
+      "descripcion": "Fiebre alta con tos seca sugiere infeccion respiratoria aguda",
+      "condiciones": [
+        {
+          "variable": "fiebre",
+          "operador": ">",
+          "valor": 38.5
+        },
+        {
+          "variable": "tos_seca",
+          "operador": "==",
+          "valor": 1
+        }
+      ],
+      "conclusion": "sospecha_infeccion_respiratoria",
+      "confianza": 0.92
+    },
+    {
+      "id": "R02",
+      "descripcion": "Hiperglucemia en adulto mayor requiere valoracion prioritaria",
+      "condiciones": [
+        {
+          "variable": "glucosa",
+          "operador": ">",
+          "valor": 180
+        },
+        {
+          "variable": "edad",
+          "operador": ">=",
+          "valor": 60
+        }
+      ],
+      "conclusion": "riesgo_metabolico_alto",
+      "confianza": 0.88
+    },
+    {
+      "id": "R03",
+      "descripcion": "Crisis hipertensiva por presion sistolica o diastolica severa",
+      "condiciones": [
+        {
+          "variable": "presion_sistolica",
+          "operador": ">=",
+          "valor": 180
+        },
+        {
+          "variable": "presion_diastolica",
+          "operador": ">=",
+          "valor": 110
+        }
+      ],
+      "conclusion": "crisis_hipertensiva_critica",
+      "confianza": 0.96
+    },
+    {
+      "id": "R04",
+      "descripcion": "Hipertension moderada combinada con obesidad",
+      "condiciones": [
+        {
+          "variable": "presion_sistolica",
+          "operador": ">=",
+          "valor": 140
+        },
+        {
+          "variable": "bmi",
+          "operador": ">=",
+          "valor": 30.0
+        }
+      ],
+      "conclusion": "riesgo_cardiovascular_elevado",
+      "confianza": 0.82
+    },
+    {
+      "id": "R05",
+      "descripcion": "Fiebre persistente en paciente mayor de 65 anos",
+      "condiciones": [
+        {
+          "variable": "fiebre",
+          "operador": ">=",
+          "valor": 38.0
+        },
+        {
+          "variable": "edad",
+          "operador": ">=",
+          "valor": 65
+        }
+      ],
+      "conclusion": "alerta_infeccion_geriatrica",
+      "confianza": 0.85
+    },
+    {
+      "id": "R06",
+      "descripcion": "Glucosa elevada con indice de masa corporal alto",
+      "condiciones": [
+        {
+          "variable": "glucosa",
+          "operador": ">=",
+          "valor": 140
+        },
+        {
+          "variable": "bmi",
+          "operador": ">=",
+          "valor": 32.0
+        }
+      ],
+      "conclusion": "sindrome_metabolico_probable",
+      "confianza": 0.79
+    },
+    {
+      "id": "R07",
+      "descripcion": "Hipotension acompañada de fiebre indica posible cuadro septico",
+      "condiciones": [
+        {
+          "variable": "presion_sistolica",
+          "operador": "<",
+          "valor": 90
+        },
+        {
+          "variable": "fiebre",
+          "operador": ">",
+          "valor": 38.3
+        }
+      ],
+      "conclusion": "alerta_hemodinamica_urgente",
+      "confianza": 0.94
+    },
+    {
+      "id": "R08",
+      "descripcion": "Signos vitales dentro de rangos estables sin sintomas respiratorios",
+      "condiciones": [
+        {
+          "variable": "fiebre",
+          "operador": "<",
+          "valor": 37.5
+        },
+        {
+          "variable": "presion_sistolica",
+          "operador": "<",
+          "valor": 130
+        },
+        {
+          "variable": "glucosa",
+          "operador": "<",
+          "valor": 126
+        },
+        {
+          "variable": "tos_seca",
+          "operador": "==",
+          "valor": 0
+        }
+      ],
+      "conclusion": "paciente_estable_sin_alarma",
+      "confianza": 0.9
+    }
+  ]
+}
